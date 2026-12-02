@@ -20,6 +20,7 @@ def normalize(lines):
         try:
             if None in row or any(not row[field] or not row[field].strip() for field in FIELDS):
                 raise ValueError('expected one nonempty value per column')
+            row['kind'] = row['kind'].strip()
             timestamp = datetime.fromisoformat(row['timestamp'].replace('Z', '+00:00'))
             if timestamp.tzinfo is None or row['kind'] not in {'observation', 'hypothesis'}:
                 raise ValueError('expected a timezone and a valid evidence kind')
