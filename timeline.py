@@ -41,6 +41,7 @@ def spreadsheet_text(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
+    parser.add_argument('--kind', choices=('observation', 'hypothesis'))
     args = parser.parse_args()
     try:
         with args.input.open(encoding='utf-8-sig', newline='') as source:
@@ -48,6 +49,8 @@ def main():
         writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS, lineterminator='\n')
         writer.writeheader()
         for timestamp, row in rows:
+            if args.kind is not None and row['kind'] != args.kind:
+                continue
             writer.writerow({**{key: spreadsheet_text(value) for key, value in row.items()},
                              'timestamp': timestamp.isoformat()})
     except (OSError, ValueError, csv.Error) as error:
