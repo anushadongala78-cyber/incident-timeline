@@ -23,6 +23,7 @@ def normalize(lines):
             timestamp = datetime.fromisoformat(row['timestamp'].replace('Z', '+00:00'))
             if timestamp.tzinfo is None or row['kind'] not in {'observation', 'hypothesis'}:
                 raise ValueError('expected a timezone and a valid evidence kind')
+            row['event_id'] = row['event_id'].strip()
             if row['event_id'] in seen:
                 raise ValueError('duplicate event ID')
             seen.add(row['event_id'])
