@@ -33,7 +33,8 @@ def normalize(lines):
 
 
 def spreadsheet_text(value):
-    if value.startswith(('\t', '\r', '\n')) or value.lstrip().startswith(('=', '+', '-', '@')):
+    probe = value.lstrip().lstrip('\ufeff').lstrip()
+    if value.startswith(('\t', '\r', '\n', '\ufeff')) or probe.startswith(('=', '+', '-', '@')):
         return "'" + value
     return value
 
