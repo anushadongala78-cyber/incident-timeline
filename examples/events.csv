@@ -1,0 +1,4 @@
+event_id,timestamp,kind,summary
+n3,2026-01-12T14:48:00+05:30,hypothesis,The same identity may be involved in both events
+n2,2026-01-12T09:12:00Z,observation,The analyst opened a review ticket
+n1,2026-01-12T03:04:00-06:00,observation,The monitoring service recorded a failed sign-in
